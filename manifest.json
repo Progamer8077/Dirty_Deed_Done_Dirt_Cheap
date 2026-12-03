@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "GLA Practice Quiz Assistant",
+  "version": "0.1.0",
+  "description": "Gemini-powered helper for GLA ungraded practice quizzes.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://student.glauniversity.in/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "GLA Practice Assistant"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://student.glauniversity.in/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
