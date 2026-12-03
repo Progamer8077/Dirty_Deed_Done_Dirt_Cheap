@@ -12,7 +12,7 @@ A Chrome extension (Manifest V3) that uses the Gemini API to suggest answers and
 
 ### 1. Get the code
 ```bash
-git clone https://github.com/<your-username>/gla-practice-assistant.git
+git clone https://github.com/Progamer8077/Dirty_Deed_Done_Dirt_Cheap.git
 ```
 
 ### 2. Get a Gemini API key
