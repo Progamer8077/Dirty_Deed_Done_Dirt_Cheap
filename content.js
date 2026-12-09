@@ -16,16 +16,97 @@
   const number=(p.innerText.match(/^\s*(\d+)\s*:/)||[])[1]||"";
   return {p,question,options,radios,number,key:question+"|"+options.join("|")};
  }
- function ensurePanel(){
+
+function ensurePanel(){
   let box=document.getElementById("gla-practice-assistant-panel");
   if(box) return box;
-  box=document.createElement("div"); box.id="gla-practice-assistant-panel";
-  box.style.cssText="position:fixed;right:18px;bottom:18px;z-index:2147483647;background:#fff;color:#172033;border:1px solid #cbd5e1;border-radius:12px;padding:12px;width:300px;box-shadow:0 8px 30px #0002;font:13px system-ui";
-  box.innerHTML='<div style="font-weight:700;margin-bottom:6px">GLA Practice Assistant</div><div id="gla-pa-status">Ready. Use the extension popup to analyze this question.</div><div id="gla-pa-answer" style="margin-top:7px"></div><button id="gla-pa-run" style="margin-top:9px;padding:7px 10px;border:0;border-radius:7px;background:#2563eb;color:white;cursor:pointer">Analyze question</button>';
+
+  box=document.createElement("div");
+  box.id="gla-practice-assistant-panel";
+
+  box.style.cssText=`
+    position:fixed;
+    right:18px;
+    bottom:18px;
+    z-index:2147483647;
+    background:#fff;
+    color:#172033;
+    border:1px solid #cbd5e1;
+    border-radius:12px;
+    padding:10px 12px;
+    width:300px;
+    box-shadow:0 8px 30px #0002;
+    font:13px system-ui;
+    transition:width 0.2s ease;
+  `;
+
+  box.innerHTML=`
+    <div id="gla-pa-header" style="
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    ">
+      <strong>GLA Practice Assistant</strong>
+
+      <button id="gla-pa-toggle" title="Minimize"
+        style="
+          border:0;
+          background:#eef2f7;
+          border-radius:6px;
+          padding:4px 9px;
+          cursor:pointer;
+          font-size:16px;
+        ">−</button>
+    </div>
+
+    <div id="gla-pa-content">
+      <div id="gla-pa-status" style="margin-top:8px">
+        Ready. Use the extension popup to analyze this question.
+      </div>
+
+      <div id="gla-pa-answer" style="margin-top:7px"></div>
+
+      <button id="gla-pa-run" style="
+        margin-top:9px;
+        padding:7px 10px;
+        border:0;
+        border-radius:7px;
+        background:#2563eb;
+        color:white;
+        cursor:pointer;
+      ">Analyze question</button>
+    </div>
+  `;
+
   document.body.appendChild(box);
-  box.querySelector("#gla-pa-run").addEventListener("click",()=>analyze(true));
+
+  const toggle=box.querySelector("#gla-pa-toggle");
+  const content=box.querySelector("#gla-pa-content");
+
+  toggle.addEventListener("click",()=>{
+    const collapsed=box.dataset.collapsed==="true";
+
+    if(collapsed){
+      content.style.display="block";
+      box.style.width="300px";
+      toggle.textContent="−";
+      toggle.title="Minimize";
+      box.dataset.collapsed="false";
+    }else{
+      content.style.display="none";
+      box.style.width="220px";
+      toggle.textContent="+";
+      toggle.title="Expand";
+      box.dataset.collapsed="true";
+    }
+  });
+
+  box.querySelector("#gla-pa-run")
+    .addEventListener("click",()=>analyze(true));
+
   return box;
- }
+}
  function status(t){ensurePanel().querySelector("#gla-pa-status").textContent=t;}
  function showAnswer(t){ensurePanel().querySelector("#gla-pa-answer").textContent=t;}
  async function analyze(fromPopup=false){
